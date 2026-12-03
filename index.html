@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HCI research portfolio of Shihan (Elsa) Wang: AI-assisted interactive storytelling, immersive play and human-centered creative systems.">
+<title>Shihan Wang Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE an admissions committee reading evidence: calm, exact, a little theatrical
+   IDEA a case file from a jubensha: evidence photos pinned on paper, status stamped in red
+   PICTURE the real Dawnshade Estate prop photographs, arranged as a pinned evidence board
+   COLOUR paper white, ink black, seal vermilion for status stamps, deep jade band for the research agenda
+   TYPE Newsreader for headings, Instrument Sans for text, Noto Serif SC for the Chinese seal
+   LAYOUT laptop: title and lede left, evidence board right; phone: title, board, lede */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151312,#ece7df);--mute:light-dark(#5b5651,#aaa39b);--rule:light-dark(#dcd6cd,#36322e);--red:light-dark(#c3261b,#ff6a55);--paper:light-dark(#f4efe4,#221f1c);--card:light-dark(#fbfaf7,#1a1816);--jade:light-dark(#174c3f,#0f2c25)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+h3{font-size:24px;margin:26px 0 8px}
+h4{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:Newsreader,serif;font-size:19px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font:500 clamp(19px,1.9vw,22px)/1.45 Newsreader,serif;margin-top:18px;max-width:36ch}
+.meta{margin-top:22px;font-size:15px;color:var(--mute)}
+.meta div{padding:7px 0;border-top:1px solid var(--rule)}
+.meta strong{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:3px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{border-color:var(--red);color:var(--red)}
+.btn.solid:hover,.btn.solid:focus-visible{background:var(--red);color:#fff}
+.board{position:relative;background:var(--paper);border-radius:4px;aspect-ratio:6/5;padding:4%}
+.board figure{position:absolute;margin:0;background:#fff;padding:8px 8px 26px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 24px -12px rgba(0,0,0,.35)}
+.board img{width:100%;height:100%;object-fit:cover}
+.board figcaption{position:absolute;left:10px;bottom:5px;font-size:13px;color:#4a4540}
+.p1{left:5%;top:7%;width:36%;height:72%;transform:rotate(-3deg)}
+.p2{right:5%;top:5%;width:52%;height:44%;transform:rotate(2deg)}
+.p3{right:9%;bottom:6%;width:46%;height:41%;transform:rotate(-1.5deg)}
+.seal{position:absolute;left:33%;bottom:7%;width:74px;height:74px;background:var(--red);color:#fff;display:grid;place-items:center;font:900 34px "Noto Serif SC",serif;transform:rotate(-8deg);border-radius:6px}
+.stamp{display:inline-block;border:1.5px solid var(--red);color:var(--red);font-weight:600;font-size:13.5px;padding:2px 9px;border-radius:3px;transform:rotate(-1deg)}
+.me{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px}
+.me h2{font-size:clamp(32px,4vw,48px)}
+.me p{font-size:18px;color:color-mix(in srgb,var(--bg) 82%,var(--ink))}
+@media(max-width:700px){.me{grid-template-columns:minmax(0,1fr)}.me img{max-width:420px}}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px)}
+.focus{display:grid;gap:10px;align-content:start}
+.focus div{border-top:2px solid var(--ink);padding:10px 0 4px}
+.focus b{display:block}
+.focus span{font-size:15px;color:var(--mute)}
+.big{font:700 clamp(54px,7vw,88px)/1 Newsreader,serif;color:var(--red)}
+.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:0 28px;margin-top:22px}
+.index a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;text-decoration:none;padding:16px 0;border-top:1px solid var(--rule)}
+.index a:hover h3,.index a:focus-visible h3{color:var(--red)}
+.index .n{font:700 30px/1 Newsreader,serif;color:var(--red);grid-row:span 3}
+.index h3{font-size:21px;margin:4px 0 2px}
+.index p{font-size:15px;color:var(--mute);margin:0}
+.case{border-top:2px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:24px;align-items:end;margin-bottom:18px}
+.head p{font-size:15px;color:var(--mute);margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:24px 14px;margin:20px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:20px 0}
+.stats div{border-top:2px solid var(--red);padding-top:8px}
+.stats strong{display:block;font:700 clamp(28px,3vw,38px)/1.1 Newsreader,serif}
+.stats span{font-size:14.5px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.grid3>div{background:var(--paper);padding:16px;border-radius:4px}
+.grid3 b{display:block;margin-bottom:4px}
+.grid3 p{font-size:15px;margin:0}
+.shot{margin:0;cursor:zoom-in}
+.shot img{width:100%;height:240px;object-fit:cover;border-radius:3px;background:var(--paper)}
+.shot.tall img{height:320px;object-fit:contain}
+.shot.full img{height:auto;max-height:none;object-fit:contain;background:#fff;border:1px solid var(--rule)}
+.shot figcaption{font-size:14px;color:var(--mute);padding-top:7px}
+.shot:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.q{background:var(--ink);color:var(--bg);padding:22px clamp(18px,3vw,32px);border-radius:4px;margin:22px 0}
+.q b{color:var(--red)}
+.q p{font:500 clamp(20px,2.2vw,26px)/1.35 Newsreader,serif;margin:8px 0 0;max-width:none}
+.note{background:var(--paper);border-left:3px solid var(--red);padding:14px 16px;border-radius:0 4px 4px 0;margin:16px 0;font-size:15.5px}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.ig{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:20px 0;border-top:1px solid var(--rule)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair{align-items:start}
+.pair .shot img{height:auto;max-height:640px;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--rule)}
+.nd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);padding-bottom:40px;margin-bottom:36px;border-bottom:1px solid rgba(255,255,255,.25)}
+.nd h2{color:#fff}
+.nd b{color:#fff}
+.track{position:relative;margin:30px 0 12px}
+.bar{height:56px;border-radius:4px;background:linear-gradient(90deg,#e46a4f 0%,#f1c76a 30%,#8fd0a8 50%,#f1c76a 70%,#9aa7b5 100%)}
+.pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:4px;height:76px;background:#fff;border-radius:2px;box-shadow:0 0 0 2px var(--jade)}
+.ends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:15px;color:#d3e2db}
+.ends div:nth-child(2){text-align:center}
+.ends div:nth-child(3){text-align:right}
+.ends b{display:block;font-size:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pillars div{border-top:2px solid #8fd0a8;padding-top:10px;font-size:15px;color:#d3e2db}
+@media(max-width:860px){.nd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pillars{grid-template-columns:minmax(0,1fr)}.ends{font-size:13.5px}}
+.date{color:var(--red);font-weight:600;font-size:14.5px}
+.jade{background:var(--jade);color:#eef3ef}
+.jade .small,.jade p{color:#d3e2db}
+.agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
+.agenda>div{border-top:2px solid #8fd0a8;padding-top:12px}
+.agenda .l{font:700 34px/1 Newsreader,serif;color:#8fd0a8}
+.agenda h3{color:#fff;margin-top:8px}
+.agenda h4{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid rgba(255,255,255,.25)}
+.steps div{padding:14px 16px 0 0}
+.steps b{display:block;color:#fff;font-family:Newsreader,serif;font-size:20px}
+.steps p{font-size:15px}
+.time{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px;margin-top:8px}
+.time dt{font:700 20px/1.3 Newsreader,serif;padding:14px 0;border-top:1px solid var(--rule);white-space:nowrap;color:var(--red)}
+.time dd{margin:0;padding:14px 0;border-top:1px solid var(--rule)}
+.time dd b{display:block}
+.time dd p{margin:4px 0 0;font-size:15.5px}
+.dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.dev ul{padding-left:18px;margin:8px 0}
+.dev li{margin-bottom:6px}
+footer{background:var(--ink);color:var(--bg)}
+footer p{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+footer .btn{border-color:var(--bg)}
+footer .btn:hover,footer .btn:focus-visible{border-color:var(--red);color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.mail{font-size:18px;overflow-wrap:anywhere}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px)}
+dialog::backdrop{background:rgba(10,9,8,.86)}
+dialog img{max-height:86vh;width:auto;margin:auto;border-radius:3px}
+dialog p{color:#eee;text-align:center;margin:10px auto 0}
+dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;font:600 15px "Instrument Sans",sans-serif;background:#fff;color:#111;border:0;border-radius:3px;cursor:pointer}
+@media(max-width:860px){.about,.two,.ig,.head,.cols,.dev{grid-template-columns:minmax(0,1fr)}.agenda,.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero .board{order:-1}.time{grid-template-columns:minmax(0,1fr)}.time dt{padding-bottom:0}.time dd{border-top:0;padding-top:4px}.pair .shot img{height:260px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.seal{width:54px;height:54px;font-size:26px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.board figure{transition:transform .3s}.board figure:hover{transform:rotate(0) scale(1.02)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Shihan (Elsa) Wang</b><a href="#intro">About</a><a href="#work">Work</a><a href="#research">Research</a><a href="#background">Background</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Designing how people experience stories</h1>
+    <p class="lede">I explore how AI, interactive storytelling and immersive play can support human creativity, social connection and well-being.</p>
+    <div class="meta">
+      <div><strong>Focus</strong> Human–computer interaction · interactive narrative</div>
+      <div><strong>Training</strong> MSW, University of Pittsburgh · BA Psychology, Auburn</div>
+      <div><strong>Practice</strong> Nearly 100 bilingual jubensha sessions, 2022–2026</div>
+    </div>
+    <div class="btns"><a class="btn solid" href="#work">Selected work</a><a class="btn" href="#research">Research direction</a></div>
+  </div>
+  <div class="board" aria-label="Photographs from the Dawnshade Estate physical prototype">
+    <figure class="p1"><img src="img/01.jpg" alt="Period-style newspaper prop held in hand" width="787" height="1050"><figcaption>Period newspaper</figcaption></figure>
+    <figure class="p2"><img src="img/02.jpg" alt="Newspaper placed beside a lamp in a furnished room" width="1050" height="788"><figcaption>Environmental storytelling</figcaption></figure>
+    <figure class="p3"><img src="img/05.jpg" alt="Documents laid on a dresser" width="1050" height="788"><figcaption>Documents in place</figcaption></figure>
+    <div class="seal" aria-hidden="true">劇</div>
+  </div>
+</div></header>
+
+<section id="intro" class="band" style="background:var(--ink);color:var(--bg)"><div class="wrap me">
+  <img src="img/portrait.jpg" alt="Portrait of Shihan (Elsa) Wang in window light" width="900" height="1350">
+  <div>
+    <h2>My name is Shihan Wang. Most people call me Elsa.</h2>
+    <p>I am a game master, narrative designer and social worker based in Pittsburgh. I have lived between Chinese and American culture for about ten years, and since 2022 I have been bringing Chinese immersive mystery games to English-speaking players.</p>
+    <p>I am now applying to PhD programs in human–computer interaction, to study how AI can help people create, adapt and experience stories together.</p>
+  </div>
+</div></section>
+
+<section id="about" class="band"><div class="wrap about">
+  <div>
+    <h2>Where psychology meets interaction</h2>
+    <p>My work is grounded in the belief that interactive systems should be designed around people: their motivations, relationships, emotions and lived contexts.</p>
+    <p>I bring together academic training in psychology and social work with hands-on experience in facilitated role-playing games, immersive narrative production, community events and digital promotion. These experiences have led me toward human–computer interaction: a field where I can investigate how people engage with complex systems and how technology can expand creative and social possibilities.</p>
+    <p>I am particularly interested in AI-assisted creative tools and interactive narrative environments. I want to study not only whether a system works, but how it shapes agency, collaboration, emotional experience and access for different communities.</p>
+    <h3>Design philosophy: beyond the written narrative</h3>
+    <p>I enjoy imagining immersive experiences that extend beyond the written narrative. My creative practice explores how physical artifacts, spatial details, character-specific interactions, and even food and drink might enrich text-based tabletop games. This curiosity informs my emerging interests in tangible interaction, interactive storytelling and technology-assisted creative tools.</p>
+    <p>From March 2022 to October 2026, I hosted nearly one hundred bilingual jubensha sessions, some lasting up to fourteen hours. This practice motivates my interest in supporting game masters and writers through human-centered AI.</p>
+  </div>
+  <div class="focus">
+    <div><b>AI-assisted creativity</b><span>Human–AI co-creation, authoring support, creative control</span></div>
+    <div><b>Immersive interaction</b><span>Embodied storytelling, VR experiences, social play</span></div>
+    <div><b>Psychology and well-being</b><span>Emotional expression, supportive experiences, user needs</span></div>
+    <div><b>Cross-cultural design</b><span>Translation, localization, meaning across communities</span></div>
+    <div><span class="big">~100</span><br><span>bilingual sessions hosted, up to 14 hours each</span></div>
+  </div>
+</div></section>
+
+<section id="work" class="band" style="background:var(--paper)"><div class="wrap">
+  <div class="head"><h2>Projects and practice</h2><p>Each project is presented according to its actual status. Concepts and unexecuted plans are not represented as deployed systems.</p></div>
+  <div class="index">
+    <a href="#dawnshade"><span class="n">1</span><span class="stamp">Implemented · internal playtest</span><h3>Dawnshade Estate: from script to space</h3><p>A physical adaptation of an existing scripted role-playing game, playtested with seven players.</p></a>
+    <a href="#localization"><span class="n">2</span><span class="stamp">Localization</span><h3>Beyond translation: 17 narrative projects</h3><p>Preserving character voice, clues and cultural references across languages.</p></a>
+    <a href="#clocktower"><span class="n">3</span><span class="stamp">Personal project · recipe testing</span><h3>Blood on the Clocktower: a culinary narrative</h3><p>Character lore and abilities translated into food and drink. No dinner held yet.</p></a>
+    <a href="#community"><span class="n">4</span><span class="stamp">Digital communication</span><h3>Cross-cultural game communication</h3><p>English game introductions and promotional materials I created independently for a board game studio.</p></a>
+    <a href="#web"><span class="n">5</span><span class="stamp">Independent redesign · in progress</span><h3>Elsa's World: bilingual web design</h3><p>Connecting digital discovery with offline immersive play.</p></a>
+  </div>
+</div></section>
+
+<section id="dawnshade" class="band case"><div class="wrap">
+  <div class="head"><div><span class="stamp">Case study · implemented and internally playtested</span><h2 style="margin-top:12px">Dawnshade Estate: from script to space</h2></div><p>Spatial storytelling · tangible interaction · information discoverability</p></div>
+  <p>I adapted Dawnshade Estate from an existing scripted role-playing game into a furnished, interactive narrative environment. My goal was to enrich the game through physical interaction, letting players explore story information through objects and spaces rather than relying only on printed materials.</p>
+  <div class="stats"><div><strong>2 months</strong><span>Development, June 2026 project</span></div><div><strong>7 players</strong><span>Internal playtest participants</span></div><div><strong>1 session</strong><span>Internal playtest</span></div></div>
+  <p><b>Status:</b> physical prototype implemented and internally playtested; further development paused.</p>
+  <h3>My role and contributions</h3>
+  <p>Immersive experience designer, game adapter and facilitator. I contributed to the script adaptation, spatial planning, prop design and fabrication, clue placement and concealment, gameplay-mechanic adjustments, game mastering and NPC performance, playtesting and revisions, and overall planning and execution.</p>
+  <h3>Design process</h3>
+  <div class="grid3">
+    <div><b>Adapt</b><p>Adapt the existing narrative and gameplay mechanics.</p></div>
+    <div><b>Plan</b><p>Plan physical spaces and locations for narrative information.</p></div>
+    <div><b>Build</b><p>Design and fabricate props; place and conceal clues.</p></div>
+    <div><b>Facilitate</b><p>Host the game and perform NPC roles in an internal session.</p></div>
+    <div><b>Revise</b><p>Make revisions following the playtest.</p></div>
+    <div><b>Reflect</b><p>Reconsider feasibility in light of practical constraints.</p></div>
+  </div>
+  <p class="small">A retrospective organization of my activities, not a formal research protocol.</p>
+  <h3>Reading the game as an interaction system</h3>
+  <p>The Chinese and English game materials show the narrative structure underlying the adaptation. The examples below separate existing game mechanics from my immersive implementation; they are not claims of original authorship or measured player outcomes.</p>
+  <div class="grid3">
+    <div><b>Perspective and agency</b><p>Lois Zarrow and Simon Yin recount a shared encounter from different viewpoints. Players improvise within character constraints rather than reading scripts aloud.</p></div>
+    <div><b>Situated information</b><p>Clues are organized by locations such as the butler's room, guest rooms and courtyard; the physical adaptation turns them into spaces to explore.</p></div>
+    <div><b>Role-dependent access</b><p>Skills such as News, Medicine and Martial Arts unlock additional information, creating differentiated access to evidence.</p></div>
+    <div><b>Social consequences</b><p>Simon's five possible endings depend on collective suspicion and Lois's trust, tying interpersonal decisions to outcomes.</p></div>
+    <div><b>Cultural localization</b><p>Names, geography, railway references and currency are adapted in English; keeping clues consistent across versions goes beyond literal translation.</p></div>
+    <div><b>Artifacts as interfaces</b><p>Period-style newspapers and a mining agreement with terms, signature fields and seals give fictional evidence a recognizable material form.</p></div>
+  </div>
+  <p class="small">HCI lens (retrospective): information asymmetry, player agency, tangible interaction, situated discovery and cross-cultural accessibility. These are analytical connections and future research opportunities, not validated findings.</p>
+  <h3>Physical design artifacts</h3>
+  <div class="figs" id="dsfigs"></div>
+  <h3>What the prototype revealed</h3>
+  <p>The project reached a physical implementation and one internal playtest with seven players. Limits of available space and time, together with budget overruns, led me to pause development. This made feasibility a central design concern alongside immersion. I cannot yet say whether physical interaction improved the player experience, because no systematic outcome measures were collected.</p>
+  <h3>From constraints to research questions</h3>
+  <div class="grid3">
+    <div><b>Space</b><p>How can narrative environments adapt to different venues while keeping clues discoverable?</p></div>
+    <div><b>Time</b><p>Can AI-assisted authoring reduce repetitive planning and prop-production work?</p></div>
+    <div><b>Budget</b><p>How can low-cost physical or virtual prototypes preserve meaningful interaction?</p></div>
+  </div>
+  <div class="q"><b>Proposed doctoral research question</b><p>How might AI-assisted authoring tools help creators design, prototype and adapt immersive narrative experiences under real-world spatial, temporal and financial constraints?</p></div>
+  <h3>Future evaluation</h3>
+  <p>A future study could compare physical, digital and hybrid prototypes using clue discovery, facilitator interventions, task completion, perceived immersion, preparation time and production cost. These are proposed measures, not results from the internal playtest.</p>
+  <p class="small">The photographs document the physical prototype. The underlying game is an existing work; my contribution is its adaptation and immersive implementation.</p>
+</div></section>
+
+<section id="localization" class="band case"><div class="wrap">
+  <div class="head"><div><span class="stamp">Case study · localization</span><h2 style="margin-top:12px">Beyond translation</h2></div><p>17 Chinese-to-English translation and adaptation projects; selected works used in gameplay.</p></div>
+  <div class="two">
+    <div>
+      <div class="big">17</div><p class="mute">projects translated and adapted</p>
+      <p>My contributions include character scripts, clue cards, cultural adaptation, mechanics adjustment, layout, testing and revision, using independent translation, ChatGPT, DeepL, Google Translate and Photoshop.</p>
+      <p>Recurring player questions concerned pronunciation, unfamiliar terms, task progression and whether stories drew on real events. These informal observations motivate research into cross-cultural information accessibility.</p>
+    </div>
+    <div class="figs" id="locfigs" style="margin:0;grid-template-columns:minmax(0,1fr)"></div>
+  </div>
+  <h3>Character scripts and progression</h3>
+  <p>The Lightbulb translation adapts the character name to Shaw, uses a distinct diary layout, and keeps personal tasks and host-controlled page progression. Future work could evaluate readability, name consistency and task comprehension. Fictional portrayals of mental health require careful review to avoid clinical misconceptions.</p>
+  <h3>Woman by the Window</h3>
+  <p>An English promotional trailer extends the work into multimedia localization. The video is not embedded here pending publication permission and review.</p>
+  <p class="small">Selected existing artifacts are shown for portfolio review; original game artwork and narrative rights remain with their rights holders. Public display permission has not been confirmed.</p>
+</div></section>
+
+<section id="clocktower" class="band case"><div class="wrap">
+  <div class="head"><div><span class="stamp">Creative exploration · not yet launched</span><h2 style="margin-top:12px">Blood on the Clocktower: a culinary narrative experience</h2></div><p>Menu development and recipe testing</p></div>
+  <p>I wanted to extend the atmosphere of Blood on the Clocktower beyond the game by creating food and drinks inspired by each character's background and abilities, beginning with the Trouble Brewing script.</p>
+  <div class="stats"><div><strong>22</strong><span>Character-based hot dish concepts</span></div><div><strong>22</strong><span>Character dessert and drink entries</span></div><div><strong>6</strong><span>Scripts listed in the planning workbook</span></div></div>
+  <h3>From character lore to sensory detail</h3>
+  <p class="small">Documented menu concepts, not photographs or claims of completed dishes.</p>
+  <div class="grid3">
+    <div><b>Washerwoman · “Just Sherry”</b><p>Sherry cream chicken, raspberry panna cotta with a stain-like sauce, and grape black tea echo the story of a stained dinner jacket.</p></div>
+    <div><b>Chef · “Table for Two”</b><p>Beef and mushroom stew with mashed potatoes in two symmetrical portions recalls the character's pair-based ability.</p></div>
+    <div><b>Empath · “Tingle”</b><p>Salmon with carrot, ginger and coconut sauce, with a little Sichuan pepper to evoke the tingling in the character's dialogue.</p></div>
+  </div>
+  <h3>Making the concept practical</h3>
+  <div class="grid3">
+    <div><b>Recipe manual, version 3</b><p>22 hot dishes, reusable dessert bases, character variations, and alcoholic and non-alcoholic drinks, with portions, steps, advance prep and equipment limits.</p></div>
+    <div><b>Ingredient and cost workbook</b><p>Characters and menu concepts across six scripts, with sourcing and listed retail prices. Planning estimates, not verified costs or sales.</p></div>
+    <div><b>Bilingual character reference</b><p>A Chinese–English HTML reference with 22 expandable Trouble Brewing entries covering lore and abilities.</p></div>
+  </div>
+  <div class="note"><b>Status and scope:</b> an interest-driven project at the menu development and recipe-testing stage. The dinner has not been held. No formal HCI study, participant evaluation or measured immersion outcome is claimed; its relevance to multisensory experience design remains exploratory.</div>
+  <p class="small">Game and characters: Blood on the Clocktower, The Pandemonium Institute. This independent fan concept is not an official product.</p>
+</div></section>
+
+<section id="community" class="band case"><div class="wrap">
+  <div class="head"><div><span class="stamp">Practice · digital communication</span><h2 style="margin-top:12px">Cross-cultural game communication</h2></div><p>Instagram content for a Pittsburgh board game studio. A past collaboration that concluded in October 2026; archived posts are shown as past practice, not current services.</p></div>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Connecting online discovery with offline play</h3>
+      <p><b>My role:</b> I independently created and ran the account's English content, including every post, caption and promotional layout shown here.</p>
+      <p>The account presented live-action role-playing games to English-speaking audiences through introductory posts, English game titles and promotional artwork.</p>
+      <h4>Design relevance</h4>
+      <p>These materials offer a practical context for exploring how language, visual framing and information presentation help unfamiliar audiences discover narrative-driven games. No audience-impact or usability claims are made.</p>
+      <div class="btns"><a class="btn solid" href="https://www.instagram.com/mm_world_pgh/" target="_blank" rel="noopener">Instagram profile</a><a class="btn" href="https://elsa-s-world.vercel.app/" target="_blank" rel="noopener">Current website</a></div>
+    </div>
+    <div class="pair" id="igtop" style="grid-template-columns:minmax(0,1fr);max-width:420px"></div>
+  </div>
+  <h3>Published examples, 2023</h3>
+  <p class="mute">Original Instagram screenshots of English-language game introductions and promotional materials.</p>
+  <div id="igposts"></div>
+  <h3>Retrospective design reflection</h3>
+  <p>These posts suggest an onboarding sequence: explain the game format, help players compare genres and practical requirements, then introduce the fictional world. A redesign could use clearer category labels (Mystery and Deduction, Horror and Suspense, Faction-based Strategy, Comedy and Humor, Emotion-driven Narrative), consistent metadata, and optional pronunciation and terminology guides. These are proposed improvements, not tested outcomes.</p>
+  <h3>Responsible narrative framing</h3>
+  <p>The historical English title of the seven-identity story is kept for documentation. Schizophrenia and dissociative identity disorder are distinct clinical concepts, and fictional portrayals should not be treated as clinical descriptions. My background in psychology and mental-health social work motivates a more careful approach to terminology, content notices, and separating fiction from real cases in future adaptations.</p>
+  <p class="small">Evidence scope: published communication artifacts, not a usability study. All posts and captions were created independently by me; original game artwork remains with its rights holders. No claims of audience growth or onboarding effectiveness are made.</p>
+</div></section>
+
+<section id="web" class="band case"><div class="wrap two">
+  <div><span class="stamp">Independent redesign · in progress</span><h2 style="margin-top:12px">Elsa's World</h2><p>Originally designed for a board game studio, the website returned to my control by mutual agreement after the collaboration ended. I am now revising it independently.</p><div class="btns"><a class="btn solid" href="https://elsa-s-world.vercel.app/" target="_blank" rel="noopener">Explore website</a></div></div>
+  <div><h3 style="margin-top:0">Interaction design</h3><p>Bilingual language switching, categorized game navigation, player-count and duration information, responsive layouts and reservation-form feedback. These features have not undergone formal usability evaluation.</p></div>
+</div></section>
+
+<section id="research" class="band jade"><div class="wrap">
+  <div class="nd">
+    <div>
+      <h2>Core idea: narrative distance</h2>
+      <p>Talk-based therapy often asks people to disclose a great deal, early, to someone they have just met. Immersive role-play offers another door: players speak through a character, so they can approach a difficult theme without standing in it alone.</p>
+      <p>I propose to develop a design theory of <b>narrative distance</b>, the gap between a player and the character they play, together with AI tools that help writers and game masters set and adjust that distance. My main focus is HCI for jubensha itself; supportive and therapeutic uses are a longer-term branch I hope to carry into clinical psychology.</p>
+      <p class="small">A proposed framework, not a validated model.</p>
+    </div>
+    <div>
+      <div class="track" role="img" aria-label="A scale of narrative distance from too close to too far, with a workable zone in the middle"><div class="bar"></div><div class="pin"></div></div>
+      <div class="ends">
+        <div><b>Too close</b>The character is the player: exposure, defensiveness</div>
+        <div><b>Workable distance</b>Close enough to feel through, far enough to feel safe</div>
+        <div><b>Too far</b>A pure puzzle: engaging, but little is felt</div>
+      </div>
+      <div class="pillars">
+        <div><b>Script</b><br>Character arcs that echo real themes such as family and relationships.</div>
+        <div><b>Clinical guidance</b><br>Framing, safety and debriefing informed by social work practice.</div>
+        <div><b>Game master</b><br>A facilitator who adjusts pace and distance live. AI can support whichever of the three is missing.</div>
+      </div>
+    </div>
+  </div>
+  <div class="head"><h2 style="color:#fff">Questions I want to investigate</h2><p>A research agenda grown from practice-based observation and interdisciplinary training. These are directions, not completed empirical findings.</p></div>
+  <div class="agenda">
+    <div><span class="l">A</span><h3>Human–AI co-creation</h3><p>How can knowledge-supported authoring tools help writers develop characters, relationships and interlocking storylines while preserving creative control?</p><h4>Proposed methods</h4><p>Participatory design with writers and game masters; iterative prototypes; evaluation of creative workflows.</p></div>
+    <div><span class="l">B</span><h3>Immersive play and accessibility</h3><p>How can localization, digital spatial models, VR and pacing support improve access to complex narratives without undermining puzzles or immersion?</p><h4>Proposed methods</h4><p>Comparative playtests, field deployments, interviews, and measures of comprehension and engagement.</p></div>
+    <div><span class="l">C</span><h3>Evaluation and ethical boundaries</h3><p>How should players and creators shape the boundaries of AI-assisted storytelling, including realism, cultural bias, privacy and emotional safety?</p><h4>Proposed methods</h4><p>Participatory design, field deployments, surveys and interviews. Psychological well-being is a long-term possibility, not an established therapeutic outcome.</p></div>
+  </div>
+  <div class="steps">
+    <div><b>Observe</b><p>Study participant goals, contexts, barriers and existing practices.</p></div>
+    <div><b>Frame</b><p>Turn observed friction and opportunities into answerable questions.</p></div>
+    <div><b>Prototype</b><p>Build low- and high-fidelity concepts to explore interaction possibilities.</p></div>
+    <div><b>Evaluate</b><p>Use fitting qualitative and quantitative methods to refine the design.</p></div>
+  </div>
+</div></section>
+
+<section id="background" class="band"><div class="wrap">
+  <div class="head"><h2>Interdisciplinary foundations</h2><p>Behavioral science, mental-health practice, research interests and sustained experience with complex social games.</p></div>
+  <dl class="time">
+    <dt>2016–2018</dt><dd><b>BA in Psychology, minor in Asian Studies · Auburn University</b><p>Foundations in human behavior and cross-cultural perspectives.</p></dd>
+    <dt>Since 2020</dt><dd><b>Research and administrative experience · GU Earthquake Prediction Institute</b><p>Research coordination, data analysis and review, independent Python learning, and participation in an earthquake prediction software project.</p></dd>
+    <dt>2022–2026</dt><dd><b>Game facilitation and immersive narrative practice</b><p>Learning and facilitating complex game systems with extensive rulebooks, role structures and collaborative narrative settings.</p></dd>
+    <dt>2024</dt><dd><b>Peer-reviewed publication · Finance Research Letters, 63</b><p>Xu Ye, Rong Hou, Shihan Wang, Nor Asiah Binti Omar (2024). Social media, relationship marketing and corporate ESG performance. <a href="https://doi.org/10.1016/j.frl.2024.105288" target="_blank" rel="noopener">Read the publication</a>.</p><p>My contributions: literature review and hypothesis development. My first interdisciplinary research attempt, which motivated an independent research direction; not an HCI study.</p></dd>
+    <dt>Dec 2024</dt><dd><b>Master of Social Work, Mental Health Direct Practice · University of Pittsburgh</b><p>Person-centered practice, psychosocial context, communication and understanding people's needs.</p></dd>
+    <dt>Applied</dt><dd><b>Behavioral and community support experience</b><p>Supporting communication, daily living, behavioral observation and individualized needs in service settings.</p></dd>
+  </dl>
+  <h3 style="margin-top:40px">Developing a research direction</h3>
+  <p class="small">Unpublished proposals and exploratory work. Years reflect available document dates, not necessarily first authorship. Proposed methods are not completed studies.</p>
+  <dl class="time">
+    <dt>2023</dt><dd><b>Fictional characters, media exposure and personality development</b><p>Proposal for a longitudinal study grounded in social cognitive theory, with personality measures and parental involvement. Connects to role-taking and narrative experience.</p></dd>
+    <dt>2023</dt><dd><b>Virtual reality and social anxiety</b><p>Proposed comparison of graded virtual social environments, cognitive behavioral therapy and a waitlist control, with follow-up. Connects to immersive interaction and psychological safety.</p></dd>
+    <dt>2024</dt><dd><b>Age-adaptive AI for mental health support</b><p>Proposed age-specific interfaces and interventions, including gamified exercises and conversational tools, evaluated through mixed methods.</p></dd>
+    <dt>2025</dt><dd><b>AI-augmented linguistic screening for post-disaster distress</b><p>Explored a BERT-based NLP screening approach with simulations based on online data. Reported metrics and the Philippines scenario are simulation-derived, not clinical or field results.</p></dd>
+    <dt>2026</dt><dd><b>Neurocomputational perspectives on disaster-related distress</b><p>Conceptual outline linking predictive processing, affect, social cognition and resilience in earthquake-related responses.</p></dd>
+    <dt>2026</dt><dd><b>Cross-cultural design of risk communication</b><p>Proposed surveys, interviews and comparisons of text, image and audio warnings, with eye tracking and response-time measures. Connects to localization and multimodal information design.</p></dd>
+  </dl>
+</div></section>
+
+<section class="band" style="background:var(--paper)"><div class="wrap dev">
+  <div><h2>Building toward HCI research</h2><p>The next stage is to turn practice-based experience into transparent, testable design work.</p>
+    <ul><li>Document one interactive narrative workflow as a structured case study.</li><li>Create a small prototype for AI-supported character, clue or branching-story consistency.</li><li>Run formative feedback sessions with writers, facilitators and players.</li><li>Develop a research plan with appropriate ethics and participant protections.</li></ul></div>
+  <div><h3 style="margin-top:0">What this portfolio represents</h3><p>This site separates completed practice, existing artifacts, proposed concepts and future research directions. It does not claim that a proposed AI system or VR study has been built or evaluated. Further evidence and details will be added as they are verified.</p></div>
+</div></section>
+
+<footer id="contact" class="band"><div class="wrap cols">
+  <div><h2>Interested in human-centered creative technology?</h2><p>I welcome conversations about HCI research, interactive storytelling, AI-assisted creative tools, immersive experiences and research collaboration.</p></div>
+  <div><p class="mail">shihan.wang1995@gmail.com</p><a class="btn" href="mailto:shihan.wang1995@gmail.com">Email me</a><p class="small" style="margin-top:22px">© 2026 Shihan (Elsa) Wang · Pittsburgh, PA</p></div>
+</div></footer>
+
+<dialog id="lb"><button type="button" id="lbx">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+  const ds=[["01","Period-style newspaper: historical context as a physical artifact",1],["02","Newspaper beside a lamp: environmental storytelling"],["03","Decorative box on a bed: object-based exploration"],["04","Staged fictional investigation scene using a mannequin"],["05","Documents embedded in a furnished environment"],["06","Partially concealed photograph: information discoverability"],["07","Envelope and metal container: potential layered access"]];
+  const loc=[["loc-1","Original clue card (left) and English adaptation (right): metric measurement adds imperial",2],["loc-2","Original clue card (left) and English adaptation (right): 24-hour time becomes 12-hour time",2]];
+  const igtop=[["ig-profile","Current profile, mm_world_pgh, with the English game catalog",2]];
+  const posts=[["June 26, 2023","Introducing the game format","The introductory post explains five game categories through their objectives, atmosphere and social dynamics: an early example of communicating an unfamiliar play format.","ig-1"],["October 7, 2023","Woman by the Window","Pairs a localized title and narrative teaser with practical information: six players, beginner level, three to four hours.","ig-2"],["October 7, 2023","The Schizophrenic Diary of a Pathological Delicate Boy","Introduces a fictional seven-identity narrative in a first-person voice, with seven-player, beginner-level and four-to-five-hour metadata.","ig-3"]];
+  const fig=(f,c,t)=>`<figure class="shot${t===2?' full':t?' tall':''}" tabindex="0" data-src="img/${f}.jpg" data-cap="${c}"><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`;
+  document.getElementById('dsfigs').innerHTML=ds.map(d=>fig(...d)).join('');
+  document.getElementById('locfigs').innerHTML=loc.map(d=>fig(...d)).join('');
+  document.getElementById('igtop').innerHTML=igtop.map(d=>fig(...d)).join('');
+  document.getElementById('igposts').innerHTML=posts.map(p=>`<article class="ig"><div><span class="date">${p[0]}</span><h3 style="margin-top:4px">${p[1]}</h3><p>${p[2]}</p></div><div>${fig(p[3],'Promotional post (left) and published caption (right), original screenshots',2)}</div></article>`).join('');
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+  const open=el=>{lbi.src=el.dataset.src;lbi.alt=el.dataset.cap;lbc.textContent=el.dataset.cap;try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+  document.addEventListener('click',e=>{const s=e.target.closest('.shot');if(s)open(s);else if(e.target===lb||e.target.id==='lbx')lb.close()});
+  document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.shot');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(s)}});
+}
+</script>
+</body>
+</html>
